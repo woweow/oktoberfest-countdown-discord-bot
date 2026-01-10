@@ -86,7 +86,13 @@ cp .env.example .env
 # Edit .env with your values
 ```
 
-### Testing
+### Run Unit Tests
+
+```bash
+bun test
+```
+
+### Preview Messages
 
 Preview countdown messages without posting to Discord:
 
@@ -100,11 +106,36 @@ bun run test:countdown
 bun run dev
 ```
 
-Then trigger the countdown manually:
+## Manual Trigger Endpoint
+
+After deploying, you can use the `/api/test` endpoint to trigger messages manually:
+
+### Preview (no Discord post)
 
 ```bash
-curl http://localhost:3000/api/cron/countdown
+# Preview today's message
+curl https://your-app.vercel.app/api/test
+
+# Preview a specific milestone (e.g., 50 days remaining)
+curl https://your-app.vercel.app/api/test?days=50
 ```
+
+### Send to Discord
+
+```bash
+# Send today's actual message
+curl -X POST https://your-app.vercel.app/api/test \
+  -H "Authorization: Bearer YOUR_CRON_SECRET"
+
+# Send a simulated milestone message (e.g., test the 100-day message)
+curl -X POST "https://your-app.vercel.app/api/test?days=100" \
+  -H "Authorization: Bearer YOUR_CRON_SECRET"
+```
+
+This is useful for:
+- Testing your deployment works correctly
+- Previewing what messages look like
+- Manually triggering a message without waiting for the cron
 
 ## Customization
 
