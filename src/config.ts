@@ -19,37 +19,37 @@ export interface MilestoneConfig {
  */
 export const MILESTONES: Record<number, MilestoneConfig> = {
   26: {
-    mention: true,
+    mention: false,
     message: "6 MONTHS until Oktoberfest {year}! The countdown has officially begun!",
     label: "6 months",
   },
   22: {
-    mention: true,
+    mention: false,
     message: "5 MONTHS to go! Time to start thinking about your Oktoberfest plans!",
     label: "5 months",
   },
   17: {
-    mention: true,
+    mention: false,
     message: "4 MONTHS until Oktoberfest {year}! Summer is coming, and so is the beer!",
     label: "4 months",
   },
   13: {
-    mention: true,
+    mention: false,
     message: "3 MONTHS remaining! Oktoberfest {year} is getting closer!",
     label: "3 months",
   },
   9: {
-    mention: true,
+    mention: false,
     message: "2 MONTHS to go! Have you picked out your lederhosen or dirndl yet?",
     label: "2 months",
   },
   4: {
-    mention: true,
+    mention: false,
     message: "1 MONTH until Oktoberfest {year}! The final countdown begins!",
     label: "1 month",
   },
   0: {
-    mention: true,
+    mention: false,
     message: "IT'S OKTOBERFEST! O'zapft is! (The keg is tapped!) Prost!",
     label: "Oktoberfest day",
   },

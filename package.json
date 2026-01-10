@@ -4,7 +4,6 @@
   "description": "A Discord bot that counts down to Oktoberfest with daily updates and milestone alerts",
   "type": "module",
   "scripts": {
-    "dev": "vercel dev",
     "build": "bun build ./src/index.ts --outdir ./dist",
     "typecheck": "tsc --noEmit",
     "test": "bun test",

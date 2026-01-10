@@ -11,8 +11,8 @@
  */
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { generateCountdownMessage, runCountdown } from "../src/index";
-import { getNextOktoberfest } from "../src/oktoberfest";
+import { generateCountdownMessage, runCountdown } from "../src/index.js";
+import { getNextOktoberfest } from "../src/oktoberfest.js";
 
 export default async function handler(
   request: VercelRequest,

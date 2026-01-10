@@ -2,9 +2,9 @@
  * Main countdown logic for Oktoberfest Discord bot
  */
 
-import { getWeeksUntilOktoberfest, getDaysUntilOktoberfest, getOktoberfestYear } from "./oktoberfest";
-import { getMilestone, formatMilestoneMessage } from "./config";
-import { createDiscordClient, getChannelId } from "./discord";
+import { getWeeksUntilOktoberfest, getDaysUntilOktoberfest, getOktoberfestYear } from "./oktoberfest.js";
+import { getMilestone, formatMilestoneMessage } from "./config.js";
+import { createDiscordClient, getChannelId } from "./discord.js";
 
 export interface CountdownResult {
   success: boolean;
