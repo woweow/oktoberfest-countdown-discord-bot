@@ -1,0 +1,23 @@
+{
+  "name": "oktoberfest-countdown-discord-bot",
+  "version": "1.0.0",
+  "description": "A Discord bot that counts down to Oktoberfest with daily updates and milestone alerts",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "bun build ./src/index.ts --outdir ./dist",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "test:countdown": "bun run ./src/test-countdown.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "@vercel/node": "^3.0.0",
+    "typescript": "^5.4.0",
+    "vercel": "^37.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
