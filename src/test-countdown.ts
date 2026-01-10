@@ -4,7 +4,7 @@
  */
 
 import { generateCountdownMessage } from "./index";
-import { getDaysUntilOktoberfest, getNextOktoberfest } from "./oktoberfest";
+import { getWeeksUntilOktoberfest, getNextOktoberfest } from "./oktoberfest";
 import { MILESTONES } from "./config";
 
 console.log("🍺 Oktoberfest Countdown Test\n");
@@ -13,10 +13,10 @@ console.log("=".repeat(50));
 // Show next Oktoberfest date
 const nextOktoberfest = getNextOktoberfest();
 console.log(`\nNext Oktoberfest: ${nextOktoberfest.toDateString()}`);
-console.log(`Days remaining: ${getDaysUntilOktoberfest()}\n`);
+console.log(`Weeks remaining: ${getWeeksUntilOktoberfest()}\n`);
 
 // Show today's message
-console.log("📅 Today's message:");
+console.log("📅 This week's message:");
 console.log("-".repeat(50));
 const today = generateCountdownMessage();
 console.log(today.message);
@@ -25,20 +25,21 @@ console.log(`  Uses @everyone: ${today.useMention}\n`);
 
 // Preview all milestone messages
 console.log("=".repeat(50));
-console.log("\n🎉 All Milestone Messages Preview:\n");
+console.log("\n🎉 All Milestone Messages Preview (Month Markers):\n");
 
-const milestoneDays = Object.keys(MILESTONES)
+const milestoneWeeks = Object.keys(MILESTONES)
   .map(Number)
   .sort((a, b) => b - a);
 
-for (const days of milestoneDays) {
-  // Create a fake date that would result in this many days remaining
+for (const weeks of milestoneWeeks) {
+  // Create a fake date that would result in this many weeks remaining
   const fakeDate = new Date(nextOktoberfest);
-  fakeDate.setDate(fakeDate.getDate() - days);
+  fakeDate.setDate(fakeDate.getDate() - weeks * 7);
 
   const { message, useMention } = generateCountdownMessage(fakeDate);
+  const milestone = MILESTONES[weeks];
   const mentionLabel = useMention ? " [📢 @everyone]" : "";
 
-  console.log(`${days} days${mentionLabel}:`);
+  console.log(`${weeks} weeks (${milestone.label})${mentionLabel}:`);
   console.log(`  ${message}\n`);
 }

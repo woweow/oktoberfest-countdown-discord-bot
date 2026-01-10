@@ -7,52 +7,61 @@ import {
 } from "./config";
 
 describe("MILESTONES", () => {
-  test("contains expected milestone days", () => {
-    const expectedDays = [100, 75, 50, 30, 25, 14, 7, 3, 2, 1, 0];
-    for (const day of expectedDays) {
-      expect(MILESTONES[day]).toBeDefined();
+  test("contains expected milestone weeks (month markers)", () => {
+    const expectedWeeks = [26, 22, 17, 13, 9, 4, 0]; // 6, 5, 4, 3, 2, 1 months + day 0
+    for (const week of expectedWeeks) {
+      expect(MILESTONES[week]).toBeDefined();
     }
   });
 
   test("all milestones have required properties", () => {
-    for (const [day, config] of Object.entries(MILESTONES)) {
+    for (const [week, config] of Object.entries(MILESTONES)) {
       expect(typeof config.mention).toBe("boolean");
       expect(typeof config.message).toBe("string");
       expect(config.message.length).toBeGreaterThan(0);
+      expect(typeof config.label).toBe("string");
     }
   });
 
-  test("day 0 (Oktoberfest day) is a milestone", () => {
+  test("week 0 (Oktoberfest day) is a milestone", () => {
     expect(MILESTONES[0]).toBeDefined();
     expect(MILESTONES[0].mention).toBe(true);
+  });
+
+  test("all month milestones use @everyone", () => {
+    for (const config of Object.values(MILESTONES)) {
+      expect(config.mention).toBe(true);
+    }
   });
 });
 
 describe("isMilestone", () => {
-  test("returns true for milestone days", () => {
-    expect(isMilestone(100)).toBe(true);
-    expect(isMilestone(50)).toBe(true);
-    expect(isMilestone(0)).toBe(true);
+  test("returns true for milestone weeks", () => {
+    expect(isMilestone(26)).toBe(true); // 6 months
+    expect(isMilestone(13)).toBe(true); // 3 months
+    expect(isMilestone(4)).toBe(true);  // 1 month
+    expect(isMilestone(0)).toBe(true);  // Oktoberfest day
   });
 
-  test("returns false for non-milestone days", () => {
-    expect(isMilestone(99)).toBe(false);
-    expect(isMilestone(45)).toBe(false);
-    expect(isMilestone(200)).toBe(false);
+  test("returns false for non-milestone weeks", () => {
+    expect(isMilestone(25)).toBe(false);
+    expect(isMilestone(10)).toBe(false);
+    expect(isMilestone(52)).toBe(false);
   });
 });
 
 describe("getMilestone", () => {
-  test("returns config for milestone days", () => {
-    const milestone = getMilestone(100);
+  test("returns config for milestone weeks", () => {
+    const milestone = getMilestone(26);
     expect(milestone).not.toBeNull();
     expect(milestone?.mention).toBe(true);
-    expect(milestone?.message).toContain("100");
+    expect(milestone?.message).toContain("6 MONTHS");
+    expect(milestone?.label).toBe("6 months");
   });
 
-  test("returns null for non-milestone days", () => {
-    expect(getMilestone(99)).toBeNull();
-    expect(getMilestone(42)).toBeNull();
+  test("returns null for non-milestone weeks", () => {
+    expect(getMilestone(25)).toBeNull();
+    expect(getMilestone(15)).toBeNull();
   });
 });
 

@@ -1,5 +1,6 @@
 /**
  * Milestone configuration for Oktoberfest countdown
+ * Milestones are based on months remaining (triggered weekly)
  */
 
 export interface MilestoneConfig {
@@ -7,71 +8,65 @@ export interface MilestoneConfig {
   mention: boolean;
   /** Custom message for this milestone */
   message: string;
+  /** Display label for the milestone */
+  label: string;
 }
 
 /**
  * Milestone definitions
- * Key is the number of days remaining
+ * Key is the number of WEEKS remaining (since we check weekly)
+ * Months are approximated as 4.33 weeks each
  */
 export const MILESTONES: Record<number, MilestoneConfig> = {
-  100: {
+  26: {
     mention: true,
-    message: "100 DAYS until Oktoberfest {year}! The official countdown has begun!",
+    message: "6 MONTHS until Oktoberfest {year}! The countdown has officially begun!",
+    label: "6 months",
   },
-  75: {
+  22: {
     mention: true,
-    message: "75 days to go! Time to start planning your Oktoberfest adventure!",
+    message: "5 MONTHS to go! Time to start thinking about your Oktoberfest plans!",
+    label: "5 months",
   },
-  50: {
+  17: {
     mention: true,
-    message: "HALFWAY THERE! Only 50 days until Oktoberfest {year}!",
+    message: "4 MONTHS until Oktoberfest {year}! Summer is coming, and so is the beer!",
+    label: "4 months",
   },
-  30: {
+  13: {
     mention: true,
-    message: "One month to go! 30 days until the beer starts flowing!",
+    message: "3 MONTHS remaining! Oktoberfest {year} is getting closer!",
+    label: "3 months",
   },
-  25: {
+  9: {
     mention: true,
-    message: "25 days remaining! Have you picked out your lederhosen or dirndl yet?",
+    message: "2 MONTHS to go! Have you picked out your lederhosen or dirndl yet?",
+    label: "2 months",
   },
-  14: {
+  4: {
     mention: true,
-    message: "Two weeks! 14 days until Oktoberfest {year}!",
-  },
-  7: {
-    mention: true,
-    message: "ONE WEEK TO GO! 7 days until Oktoberfest! The excitement is building!",
-  },
-  3: {
-    mention: true,
-    message: "Just 3 days! Oktoberfest {year} is almost here!",
-  },
-  2: {
-    mention: true,
-    message: "2 DAYS! The countdown is almost over!",
-  },
-  1: {
-    mention: true,
-    message: "TOMORROW IS THE DAY! 1 day until Oktoberfest {year}!",
+    message: "1 MONTH until Oktoberfest {year}! The final countdown begins!",
+    label: "1 month",
   },
   0: {
     mention: true,
     message: "IT'S OKTOBERFEST! O'zapft is! (The keg is tapped!) Prost!",
+    label: "Oktoberfest day",
   },
 };
 
 /**
- * Check if a given day count is a milestone
+ * Check if a given week count is a milestone
  */
-export function isMilestone(days: number): boolean {
-  return days in MILESTONES;
+export function isMilestone(weeks: number): boolean {
+  return weeks in MILESTONES;
 }
 
 /**
- * Get milestone config for a given day count
+ * Get milestone config for a given week count
  */
-export function getMilestone(days: number): MilestoneConfig | null {
-  return MILESTONES[days] ?? null;
+export function getMilestone(weeks: number): MilestoneConfig | null {
+  return MILESTONES[weeks] ?? null;
 }
 
 /**

@@ -45,6 +45,15 @@ export function getDaysUntilOktoberfest(from: Date = new Date()): number {
 }
 
 /**
+ * Calculate weeks remaining until Oktoberfest
+ * Returns 0 on the week of Oktoberfest
+ */
+export function getWeeksUntilOktoberfest(from: Date = new Date()): number {
+  const days = getDaysUntilOktoberfest(from);
+  return Math.floor(days / 7);
+}
+
+/**
  * Check if today is Oktoberfest
  */
 export function isOktoberfestDay(date: Date = new Date()): boolean {

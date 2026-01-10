@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   getNextOktoberfest,
   getDaysUntilOktoberfest,
+  getWeeksUntilOktoberfest,
   isOktoberfestDay,
   getOktoberfestYear,
 } from "./oktoberfest";
@@ -66,6 +67,38 @@ describe("getDaysUntilOktoberfest", () => {
     const date = new Date(2026, 8, 27); // September 27, 2026
     // Should count to September 26, 2027 = 364 days (non-leap year)
     expect(getDaysUntilOktoberfest(date)).toBe(364);
+  });
+});
+
+describe("getWeeksUntilOktoberfest", () => {
+  test("returns 0 on Oktoberfest day", () => {
+    const date = new Date(2026, 8, 26); // September 26, 2026
+    expect(getWeeksUntilOktoberfest(date)).toBe(0);
+  });
+
+  test("returns 0 for days within the same week (1-6 days before)", () => {
+    const date = new Date(2026, 8, 25); // September 25, 2026 (1 day before)
+    expect(getWeeksUntilOktoberfest(date)).toBe(0);
+  });
+
+  test("returns 1 for 7-13 days before", () => {
+    const date = new Date(2026, 8, 19); // September 19, 2026 (7 days before)
+    expect(getWeeksUntilOktoberfest(date)).toBe(1);
+  });
+
+  test("returns 4 for approximately 1 month before", () => {
+    const date = new Date(2026, 7, 29); // August 29, 2026 (28 days before)
+    expect(getWeeksUntilOktoberfest(date)).toBe(4);
+  });
+
+  test("returns 13 for approximately 3 months before", () => {
+    const date = new Date(2026, 5, 27); // June 27, 2026 (91 days before)
+    expect(getWeeksUntilOktoberfest(date)).toBe(13);
+  });
+
+  test("returns 26 for approximately 6 months before", () => {
+    const date = new Date(2026, 2, 28); // March 28, 2026 (182 days before)
+    expect(getWeeksUntilOktoberfest(date)).toBe(26);
   });
 });
 

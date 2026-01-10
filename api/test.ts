@@ -4,8 +4,8 @@
  * Usage:
  *   POST /api/test              - Send a real message to Discord
  *   GET  /api/test              - Preview today's message (no Discord post)
- *   GET  /api/test?days=50      - Preview message for 50 days remaining
- *   POST /api/test?days=50      - Send message as if 50 days remaining
+ *   GET  /api/test?weeks=22     - Preview message for 22 weeks remaining
+ *   POST /api/test?weeks=22     - Send message as if 22 weeks remaining
  *
  * Requires CRON_SECRET in Authorization header for POST requests
  */
@@ -19,21 +19,21 @@ export default async function handler(
   response: VercelResponse
 ) {
   const { method } = request;
-  const daysParam = request.query.days;
+  const weeksParam = request.query.weeks;
 
-  // Calculate the simulated date if days param is provided
+  // Calculate the simulated date if weeks param is provided
   let simulatedDate: Date | undefined;
-  if (daysParam && typeof daysParam === "string") {
-    const days = parseInt(daysParam, 10);
-    if (isNaN(days) || days < 0) {
+  if (weeksParam && typeof weeksParam === "string") {
+    const weeks = parseInt(weeksParam, 10);
+    if (isNaN(weeks) || weeks < 0) {
       return response.status(400).json({
-        error: "Invalid 'days' parameter. Must be a non-negative integer.",
+        error: "Invalid 'weeks' parameter. Must be a non-negative integer.",
       });
     }
-    // Calculate a date that would result in this many days remaining
+    // Calculate a date that would result in this many weeks remaining
     const nextOktoberfest = getNextOktoberfest();
     simulatedDate = new Date(nextOktoberfest);
-    simulatedDate.setDate(simulatedDate.getDate() - days);
+    simulatedDate.setDate(simulatedDate.getDate() - weeks * 7);
   }
 
   // GET = Preview only (no Discord post)
@@ -76,7 +76,7 @@ export default async function handler(
           mode: "live",
           success: true,
           simulatedDate: simulatedDate?.toISOString(),
-          daysRemaining: result.daysRemaining,
+          weeksRemaining: result.weeksRemaining,
           isMilestone: result.isMilestone,
           message: result.message,
         });
