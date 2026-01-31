@@ -54,6 +54,34 @@ export function getWeeksUntilOktoberfest(from: Date = new Date()): number {
 }
 
 /**
+ * Calculate months remaining until Oktoberfest
+ * Uses calendar months for accurate month counting
+ * Returns 0 when less than 1 month away
+ */
+export function getMonthsUntilOktoberfest(from: Date = new Date()): number {
+  const oktoberfest = getNextOktoberfest(from);
+
+  // Calculate the difference in months
+  const fromYear = from.getFullYear();
+  const fromMonth = from.getMonth();
+  const fromDay = from.getDate();
+
+  const oktYear = oktoberfest.getFullYear();
+  const oktMonth = oktoberfest.getMonth();
+  const oktDay = oktoberfest.getDate();
+
+  // Total months difference
+  let months = (oktYear - fromYear) * 12 + (oktMonth - fromMonth);
+
+  // If we haven't reached the day of the month yet, subtract one month
+  if (fromDay > oktDay) {
+    months--;
+  }
+
+  return Math.max(0, months);
+}
+
+/**
  * Check if today is Oktoberfest
  */
 export function isOktoberfestDay(date: Date = new Date()): boolean {
