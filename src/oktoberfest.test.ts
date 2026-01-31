@@ -3,6 +3,7 @@ import {
   getNextOktoberfest,
   getDaysUntilOktoberfest,
   getWeeksUntilOktoberfest,
+  getMonthsUntilOktoberfest,
   isOktoberfestDay,
   getOktoberfestYear,
 } from "./oktoberfest";
@@ -99,6 +100,55 @@ describe("getWeeksUntilOktoberfest", () => {
   test("returns 26 for approximately 6 months before", () => {
     const date = new Date(2026, 2, 28); // March 28, 2026 (182 days before)
     expect(getWeeksUntilOktoberfest(date)).toBe(26);
+  });
+});
+
+describe("getMonthsUntilOktoberfest", () => {
+  test("returns 0 on Oktoberfest day", () => {
+    const date = new Date(2026, 8, 26); // September 26, 2026
+    expect(getMonthsUntilOktoberfest(date)).toBe(0);
+  });
+
+  test("returns 0 when less than 1 month away", () => {
+    const date = new Date(2026, 8, 1); // September 1, 2026
+    expect(getMonthsUntilOktoberfest(date)).toBe(0);
+  });
+
+  test("returns 1 for 1 month before", () => {
+    const date = new Date(2026, 7, 26); // August 26, 2026
+    expect(getMonthsUntilOktoberfest(date)).toBe(1);
+  });
+
+  test("returns 1 when on August 25 (one day before exact 1 month)", () => {
+    const date = new Date(2026, 7, 25); // August 25, 2026
+    expect(getMonthsUntilOktoberfest(date)).toBe(1);
+  });
+
+  test("returns 2 when on July 26", () => {
+    const date = new Date(2026, 6, 26); // July 26, 2026
+    expect(getMonthsUntilOktoberfest(date)).toBe(2);
+  });
+
+  test("returns 3 for 3 months before", () => {
+    const date = new Date(2026, 5, 26); // June 26, 2026
+    expect(getMonthsUntilOktoberfest(date)).toBe(3);
+  });
+
+  test("returns 6 for 6 months before", () => {
+    const date = new Date(2026, 2, 26); // March 26, 2026
+    expect(getMonthsUntilOktoberfest(date)).toBe(6);
+  });
+
+  test("returns correct count from January 1", () => {
+    const date = new Date(2026, 0, 1); // January 1, 2026
+    // From Jan 1 to Sep 26 is about 8 months
+    expect(getMonthsUntilOktoberfest(date)).toBe(8);
+  });
+
+  test("counts to next year after Oktoberfest passes", () => {
+    const date = new Date(2026, 8, 27); // September 27, 2026
+    // Should count to September 26, 2027 = about 12 months
+    expect(getMonthsUntilOktoberfest(date)).toBe(11);
   });
 });
 

@@ -2,13 +2,13 @@
  * Main countdown logic for Oktoberfest Discord bot
  */
 
-import { getWeeksUntilOktoberfest, getDaysUntilOktoberfest, getOktoberfestYear } from "./oktoberfest.js";
+import { getMonthsUntilOktoberfest, getDaysUntilOktoberfest, getOktoberfestYear } from "./oktoberfest.js";
 import { getMilestone, formatMilestoneMessage } from "./config.js";
 import { createDiscordClient, getChannelId } from "./discord.js";
 
 export interface CountdownResult {
   success: boolean;
-  weeksRemaining: number;
+  monthsRemaining: number;
   isMilestone: boolean;
   message: string;
   error?: string;
@@ -21,9 +21,9 @@ export function generateCountdownMessage(date: Date = new Date()): {
   message: string;
   isMilestone: boolean;
   useMention: boolean;
-  weeksRemaining: number;
+  monthsRemaining: number;
 } {
-  const weeksRemaining = getWeeksUntilOktoberfest(date);
+  const monthsRemaining = getMonthsUntilOktoberfest(date);
   const daysRemaining = getDaysUntilOktoberfest(date);
   const year = getOktoberfestYear(date);
 
@@ -36,30 +36,30 @@ export function generateCountdownMessage(date: Date = new Date()): {
         message: `@everyone\n\n🍺🎉 **${message}** 🎉🍺`,
         isMilestone: true,
         useMention: true,
-        weeksRemaining: 0,
+        monthsRemaining: 0,
       };
     }
   }
 
-  // Check for week-based milestones (month markers)
-  const milestone = getMilestone(weeksRemaining);
+  // Check for month-based milestones
+  const milestone = getMilestone(monthsRemaining);
   if (milestone) {
     const message = formatMilestoneMessage(milestone.message, year);
     return {
       message: milestone.mention ? `@everyone\n\n🍺🎉 **${message}** 🎉🍺` : `🍺 **${message}** 🍺`,
       isMilestone: true,
       useMention: milestone.mention,
-      weeksRemaining,
+      monthsRemaining,
     };
   }
 
-  // Regular weekly message
-  const weeksText = weeksRemaining === 1 ? "week" : "weeks";
+  // Regular monthly message
+  const monthsText = monthsRemaining === 1 ? "month" : "months";
   return {
-    message: `🍺 **${weeksRemaining} ${weeksText}** until Oktoberfest ${year}!`,
+    message: `🍺 **${monthsRemaining} ${monthsText}** until Oktoberfest ${year}!`,
     isMilestone: false,
     useMention: false,
-    weeksRemaining,
+    monthsRemaining,
   };
 }
 
@@ -67,7 +67,7 @@ export function generateCountdownMessage(date: Date = new Date()): {
  * Run the countdown and post to Discord
  */
 export async function runCountdown(date: Date = new Date()): Promise<CountdownResult> {
-  const { message, isMilestone: milestone, useMention, weeksRemaining } = generateCountdownMessage(date);
+  const { message, isMilestone: milestone, useMention, monthsRemaining } = generateCountdownMessage(date);
 
   try {
     const client = createDiscordClient();
@@ -80,7 +80,7 @@ export async function runCountdown(date: Date = new Date()): Promise<CountdownRe
 
     return {
       success: true,
-      weeksRemaining,
+      monthsRemaining,
       isMilestone: milestone,
       message,
     };
@@ -88,7 +88,7 @@ export async function runCountdown(date: Date = new Date()): Promise<CountdownRe
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
     return {
       success: false,
-      weeksRemaining,
+      monthsRemaining,
       isMilestone: milestone,
       message,
       error: errorMessage,

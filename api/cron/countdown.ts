@@ -1,6 +1,6 @@
 /**
  * Vercel Cron endpoint for Oktoberfest countdown
- * Triggered weekly on Saturdays at 9 AM PST (17:00 UTC)
+ * Triggered monthly on the 26th at 9 AM PST (17:00 UTC)
  */
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
@@ -33,7 +33,7 @@ export default async function handler(
     if (result.success) {
       return response.status(200).json({
         success: true,
-        weeksRemaining: result.weeksRemaining,
+        monthsRemaining: result.monthsRemaining,
         isMilestone: result.isMilestone,
         message: result.message,
       });
@@ -41,7 +41,7 @@ export default async function handler(
       return response.status(500).json({
         success: false,
         error: result.error,
-        weeksRemaining: result.weeksRemaining,
+        monthsRemaining: result.monthsRemaining,
       });
     }
   } catch (error) {

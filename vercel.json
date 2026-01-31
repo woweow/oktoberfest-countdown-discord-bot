@@ -4,7 +4,7 @@
   "crons": [
     {
       "path": "/api/cron/countdown",
-      "schedule": "0 17 * * 6"
+      "schedule": "0 17 26 * *"
     }
   ]
 }
